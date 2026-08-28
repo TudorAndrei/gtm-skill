@@ -28,7 +28,7 @@ Use the source registry at `demo/input/sources.json`. Use the reviewed company i
 5. Review the subagent result. Add an item to `demo/input/company-identities.json` only when the source shows the company name and CUI. Add `website_url` only when the evidence identifies it as the company website. Add `contact_email` only for a role address such as `office@` or `contact@` on that website. Do not add a guessed value.
 6. Run the same command again without `--no-state`. This final run checks the CUI through the official ANAF service. It uses the synchronous v9 service first and the asynchronous v8 service as a fallback.
 7. Read the command summary. Treat a permit or ANAF error as a visible limitation. Do not replace failed retrieval with guessed data.
-8. Open `demo/output/leads.html`. Confirm that each card has the permit evidence, company enrichment, filter result, source links, retrieval time, and correct email action.
+8. Run `open demo/output/leads.html` to open the report in the macOS default browser. Confirm that each card has the permit evidence, company enrichment, filter result, source links, retrieval time, and correct email action.
 9. Report the output path, counts for ready, needs review, and excluded companies, source failures, and excluded permit rows.
 
 The scanner writes `.permit-leads-state.json` after each successful source scan. Later runs use it to report new permit IDs. A fresh clone uses the initial date for each source in `demo/input/sources.json`.
