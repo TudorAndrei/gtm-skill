@@ -1,5 +1,5 @@
 {
-  "retrieved_at": "2026-08-28T16:40:48.295Z",
+  "retrieved_at": "2026-08-28T17:05:58.615Z",
   "stats": {
     "rows": 1,
     "newRows": 1,
@@ -11,5 +11,6 @@
   },
   "source_errors": [],
   "enrichment_errors": [],
+  "financial_warnings": [],
   "leads": []
 }

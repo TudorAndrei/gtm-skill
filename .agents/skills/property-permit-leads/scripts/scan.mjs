@@ -9,6 +9,11 @@ const ANAF_DOCS_URL = "https://static.anaf.ro/static/10/Anaf/Informatii_R/Servic
 const ANAF_ASYNC_API_URL = "https://webservicesp.anaf.ro/AsynchWebService/api/v8/ws/tva";
 const ANAF_ASYNC_RESULT_URL = "https://webservicesp.anaf.ro/AsynchWebService/api/v7/ws/tva";
 const ANAF_ASYNC_DOCS_URL = "https://static.anaf.ro/static/10/Anaf/Informatii_R/Servicii_web/doc_WS_Async_V8.txt";
+const ANAF_FINANCIAL_API_URL = "https://webservicesp.anaf.ro/bilant";
+const ANAF_FINANCIAL_DOCS_URL = "https://static.anaf.ro/static/10/Anaf/Informatii_R/doc_WS_Bilant_V1.txt";
+const LIQUIDITY_GUIDE_URL = "https://abctrainingconsulting.ro/lichiditatea-generala/";
+const FINANCIAL_LOOKBACK_YEARS = 3;
+let lastFinancialRequestAt = 0;
 const args = parseArgs(process.argv.slice(2));
 const root = process.cwd();
 const sourcesPath = path.resolve(root, args.sources ?? "demo/input/sources.json");
@@ -79,7 +84,7 @@ for (const source of registry.sources.filter((item) => item.enabled !== false)) 
   }
 }
 
-const { leads, errors: enrichmentErrors } = await enrichCandidates(candidates, identityIndex);
+const { leads, errors: enrichmentErrors, financialWarnings } = await enrichCandidates(candidates, identityIndex);
 leads.sort((a, b) => b.permitDate.localeCompare(a.permitDate) || a.company.localeCompare(b.company));
 for (const lead of leads) {
   if (lead.screening.status === "ready") stats.ready += 1;
@@ -88,7 +93,7 @@ for (const lead of leads) {
 }
 
 const template = await readFile(templatePath, "utf8");
-const html = render(template, registry, leads, stats, sourceErrors, enrichmentErrors, retrievedAt);
+const html = render(template, registry, leads, stats, sourceErrors, enrichmentErrors, financialWarnings, retrievedAt);
 await mkdir(path.dirname(outputPath), { recursive: true });
 await writeFile(outputPath, html);
 await writeFile(outputPath.replace(/\.html$/i, ".json"), JSON.stringify({
@@ -96,6 +101,7 @@ await writeFile(outputPath.replace(/\.html$/i, ".json"), JSON.stringify({
   stats,
   source_errors: sourceErrors,
   enrichment_errors: enrichmentErrors,
+  financial_warnings: financialWarnings,
   leads,
 }, null, 2));
 const stateDeferred = stats.needsReview > 0 || enrichmentErrors.length > 0;
@@ -106,13 +112,16 @@ console.log(`Found ${leads.length} new matching company permits: ${stats.ready} 
 console.log(`Excluded ${stats.noCompany} rows without a clear company and ${stats.projectMismatch} rows outside the project filter.`);
 if (sourceErrors.length) console.log(`Source errors: ${sourceErrors.join(" | ")}`);
 if (enrichmentErrors.length) console.log(`Enrichment limits: ${enrichmentErrors.join(" | ")}`);
+if (financialWarnings.length) console.log(`Financial data limits: ${financialWarnings.join(" | ")}`);
 if (!args.noState && stateDeferred) console.log("Scan state was not changed because company review is incomplete.");
 console.log(`Report: ${path.relative(root, outputPath)}`);
 
 async function enrichCandidates(items, index) {
   const errors = [];
+  const financialWarnings = [];
   const cuis = [...new Set(items.map((item) => index.get(companyKey(item.company))?.cui).filter(Boolean).map(Number))];
   const records = new Map();
+  const financials = new Map();
   for (let start = 0; start < cuis.length; start += 100) {
     const batch = cuis.slice(start, start + 100);
     try {
@@ -128,10 +137,99 @@ async function enrichCandidates(items, index) {
     if (start + 100 < cuis.length) await delay(1000);
   }
 
+  for (const cui of cuis.filter((value) => records.has(value))) {
+    try {
+      const financialData = await fetchLatestFinancials(cui);
+      if (financialData) financials.set(cui, financialData);
+    } catch (error) {
+      financialWarnings.push(`CUI ${cui}: ${error.message}`);
+    }
+  }
+
   return {
     errors,
-    leads: items.map((item) => screenCandidate(item, index.get(companyKey(item.company)), records)),
+    financialWarnings,
+    leads: items.map((item) => screenCandidate(item, index.get(companyKey(item.company)), records, financials)),
   };
+}
+
+async function fetchLatestFinancials(cui) {
+  const latestCompletedYear = new Date(retrievedAt).getUTCFullYear() - 1;
+  for (let offset = 0; offset < FINANCIAL_LOOKBACK_YEARS; offset += 1) {
+    const year = latestCompletedYear - offset;
+    const payload = await fetchFinancialYear(cui, year);
+    const financialData = parseFinancialReport(payload);
+    if (financialData) return financialData;
+  }
+  return null;
+}
+
+async function fetchFinancialYear(cui, year) {
+  const wait = Math.max(0, 1050 - (Date.now() - lastFinancialRequestAt));
+  if (wait) await delay(wait);
+  lastFinancialRequestAt = Date.now();
+
+  const url = new URL(ANAF_FINANCIAL_API_URL);
+  url.searchParams.set("an", String(year));
+  url.searchParams.set("cui", String(cui));
+  const response = await fetch(url, {
+    headers: { "user-agent": "Stock.estate permit lead scanner/1.0" },
+    signal: AbortSignal.timeout(12000),
+  });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`ANAF annual financial statement returned HTTP ${response.status}`);
+  const text = await response.text();
+  if (!text.trim()) return null;
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error("ANAF annual financial statement returned invalid JSON");
+  }
+}
+
+function parseFinancialReport(payload) {
+  if (!payload || !Array.isArray(payload.i)) return null;
+  const indicators = payload.i.map((item) => ({
+    label: normalize(item.val_den_indicator).replace(/[^A-Z0-9]+/g, " ").trim(),
+    value: numberOrNull(item.val_indicator),
+  }));
+  const valueFor = (test) => indicators.find((item) => test(item.label))?.value ?? null;
+  const turnover = valueFor((label) => label === "CIFRA DE AFACERI NETA");
+  const currentAssets = valueFor((label) => label.startsWith("ACTIVE CIRCULANTE TOTAL"));
+  const totalDebt = valueFor((label) => label === "DATORII" || label.startsWith("DATORII "));
+  const netProfit = valueFor((label) => label === "PROFIT NET");
+  const netLoss = valueFor((label) => label === "PIERDERE NETA");
+  const employees = valueFor((label) => label === "NUMAR MEDIU DE SALARIATI");
+  const netResult = netProfit === null && netLoss === null ? null : (netProfit ?? 0) - (netLoss ?? 0);
+  if ([turnover, currentAssets, totalDebt, netResult, employees].every((value) => value === null)) return null;
+  const risk = assessFinancialRisk(currentAssets, totalDebt);
+  return {
+    year: Number(payload.an),
+    turnover,
+    netResult,
+    currentAssets,
+    totalDebt,
+    employees,
+    risk,
+    sourceName: "ANAF annual financial statements API v1",
+    sourceUrl: ANAF_FINANCIAL_DOCS_URL,
+    riskMethodName: "General liquidity interpretation guide",
+    riskMethodUrl: LIQUIDITY_GUIDE_URL,
+  };
+}
+
+function assessFinancialRisk(currentAssets, totalDebt) {
+  if (currentAssets === null || totalDebt === null || totalDebt < 0) {
+    return { level: "unknown", label: "Insufficient data", coverage: null, reason: "ANAF does not provide both current assets and total debt." };
+  }
+  if (totalDebt === 0) {
+    if (currentAssets === 0) return { level: "unknown", label: "Insufficient data", coverage: null, reason: "ANAF reports no current assets and no debt." };
+    return { level: "lower", label: "Lower liquidity concern", coverage: null, reason: "ANAF reports current assets and no debt." };
+  }
+  const coverage = currentAssets / totalDebt;
+  if (coverage < 1) return { level: "higher", label: "Higher liquidity concern", coverage, reason: `Current assets cover ${formatRatio(coverage)} of reported total debt.` };
+  if (coverage < 1.5) return { level: "monitor", label: "Monitor liquidity", coverage, reason: `Current assets cover ${formatRatio(coverage)} of reported total debt.` };
+  return { level: "lower", label: "Lower liquidity concern", coverage, reason: `Current assets cover ${formatRatio(coverage)} of reported total debt.` };
 }
 
 async function fetchAnafBatch(cuis) {
@@ -174,7 +272,7 @@ async function fetchAnafBatch(cuis) {
   }
 }
 
-function screenCandidate(item, identity, records) {
+function screenCandidate(item, identity, records, financials) {
   if (!identity?.cui) {
     return {
       ...item,
@@ -191,6 +289,7 @@ function screenCandidate(item, identity, records) {
     websiteUrl: identity.website_url ?? null,
     websiteSourceUrl: identity.website_source_url ?? null,
     contactEmail: identity.contact_email ?? null,
+    financialData: financials.get(Number(identity.cui)) ?? null,
   };
   const record = records.get(Number(identity.cui));
   if (!record) {
@@ -293,7 +392,7 @@ function parsePermitDate(value) {
   return `${match[3]}-${match[2].padStart(2, "0")}-${match[1].padStart(2, "0")}`;
 }
 
-function render(template, registry, items, counts, sourceErrors, enrichmentErrors, timestamp) {
+function render(template, registry, items, counts, sourceErrors, enrichmentErrors, financialWarnings, timestamp) {
   const sourceCount = registry.sources.filter((item) => item.enabled !== false).length;
   const summary = [metric(counts.ready, "ready for outreach review"), metric(counts.needsReview, "need company review"), metric(sourceCount, "municipal sources checked")].join("");
   const noticeParts = ["The status filter checks exact company identity, fiscal inactivity, and removal in the ANAF registry. It does not check insolvency, court cases, owners, or general reputation."];
@@ -302,6 +401,7 @@ function render(template, registry, items, counts, sourceErrors, enrichmentError
   if (counts.statusExcluded) noticeParts.push(`${counts.statusExcluded} matching ${counts.statusExcluded === 1 ? "company was" : "companies were"} excluded by company status.`);
   if (sourceErrors.length) noticeParts.push(`Permit retrieval errors: ${sourceErrors.join(" | ")}`);
   if (enrichmentErrors.length) noticeParts.push(`Company enrichment limits: ${enrichmentErrors.join(" | ")}`);
+  if (financialWarnings.length) noticeParts.push(`Financial data limits: ${financialWarnings.join(" | ")}`);
   const notice = `<aside class="notice"><p>${escapeHtml(noticeParts.join(" "))}</p></aside>`;
   const sections = [
     renderSection("Ready for outreach review", "Identity and basic status checks passed. Review the permit and email before contact.", items.filter((item) => item.screening.status === "ready"), "ready"),
@@ -335,11 +435,46 @@ function renderLead(lead) {
     ? `<a class="button" href="${escapeHtml(mailto)}">Prepare email</a><span class="action-note">${recipient ? `To ${escapeHtml(recipient)}` : "Recipient not verified"}</span>`
     : `<span class="button disabled" aria-disabled="true">Email withheld</span>`;
   const companyBlock = data ? `<dl class="company-data"><div><dt>CUI</dt><dd>${escapeHtml(data.cui)}</dd></div><div><dt>ANAF state</dt><dd>${escapeHtml(data.registrationState ?? "Not available")}</dd></div><div><dt>Registered</dt><dd>${escapeHtml(data.registeredAt ?? "Not available")}</dd></div><div><dt>CAEN</dt><dd>${escapeHtml(data.caen ?? "Not available")}</dd></div><div><dt>VAT</dt><dd>${data.vatRegistered ? "Registered" : "Not registered"}</dd></div></dl>` : `<p class="company-missing">No reviewed CUI evidence is available for this company.</p>`;
+  const financialBlock = renderFinancialSignal(data?.financialData);
   const identityLink = data?.identitySourceUrl ? `<a href="${escapeHtml(data.identitySourceUrl)}">CUI evidence: ${escapeHtml(data.identitySourceName)}</a>` : "";
   const statusLink = data?.statusSourceUrl ? `<a href="${escapeHtml(data.statusSourceUrl)}">Status evidence: ${escapeHtml(data.statusSourceName)}</a>` : "";
+  const financialLink = data?.financialData?.sourceUrl ? `<a href="${escapeHtml(data.financialData.sourceUrl)}">Financial evidence: ${escapeHtml(data.financialData.sourceName)}</a>` : "";
+  const riskMethodLink = data?.financialData?.riskMethodUrl ? `<a href="${escapeHtml(data.financialData.riskMethodUrl)}">Risk method: ${escapeHtml(data.financialData.riskMethodName)}</a>` : "";
   const websiteEvidenceLink = data?.websiteSourceUrl ? `<a href="${escapeHtml(data.websiteSourceUrl)}">Website evidence</a>` : "";
   const websiteLink = data?.websiteUrl ? `<a class="button secondary" href="${escapeHtml(data.websiteUrl)}">Company website</a>` : "";
-  return `<article class="lead"><div class="permit-spine"><span>Permit</span><strong>${escapeHtml(lead.permit.split("/")[0].trim())}</strong><time datetime="${escapeHtml(lead.permitDate)}">${escapeHtml(lead.permitDate)}</time></div><div class="lead-body"><div class="lead-head"><div><h3>${escapeHtml(lead.company)}</h3><p class="address">${escapeHtml(lead.city)} · ${escapeHtml(lead.address)}</p></div><div class="tags"><span class="tag">${escapeHtml(lead.project.type)}</span><span class="tag status-${escapeHtml(lead.screening.status)}">${escapeHtml(statusLabel(lead.screening.status))}</span></div></div><p class="description">${escapeHtml(lead.description)}</p>${companyBlock}<p class="screening"><strong>Company check:</strong> ${escapeHtml(lead.screening.reason)}</p><p class="evidence"><span><strong>Fit:</strong> ${escapeHtml(lead.project.reason)}</span><span><strong>Permit confidence:</strong> High</span><a href="${escapeHtml(lead.sourceUrl)}">Municipal permit source</a>${identityLink}${statusLink}${websiteEvidenceLink}<span>Checked ${escapeHtml(lead.screening.checkedAt)}</span></p><div class="actions">${emailAction}<a class="button secondary" href="${escapeHtml(lead.sourceUrl)}">Review permit source</a>${websiteLink}</div></div></article>`;
+  return `<article class="lead"><div class="permit-spine"><span>Permit</span><strong>${escapeHtml(lead.permit.split("/")[0].trim())}</strong><time datetime="${escapeHtml(lead.permitDate)}">${escapeHtml(lead.permitDate)}</time></div><div class="lead-body"><div class="lead-head"><div><h3>${escapeHtml(lead.company)}</h3><p class="address">${escapeHtml(lead.city)} · ${escapeHtml(lead.address)}</p></div><div class="tags"><span class="tag">${escapeHtml(lead.project.type)}</span><span class="tag status-${escapeHtml(lead.screening.status)}">${escapeHtml(statusLabel(lead.screening.status))}</span></div></div><p class="description">${escapeHtml(lead.description)}</p>${companyBlock}${financialBlock}<p class="screening"><strong>Company check:</strong> ${escapeHtml(lead.screening.reason)}</p><p class="evidence"><span><strong>Fit:</strong> ${escapeHtml(lead.project.reason)}</span><span><strong>Permit confidence:</strong> High</span><a href="${escapeHtml(lead.sourceUrl)}">Municipal permit source</a>${identityLink}${statusLink}${financialLink}${riskMethodLink}${websiteEvidenceLink}<span>Checked ${escapeHtml(lead.screening.checkedAt)}</span></p><div class="actions">${emailAction}<a class="button secondary" href="${escapeHtml(lead.sourceUrl)}">Review permit source</a>${websiteLink}</div></div></article>`;
+}
+
+function renderFinancialSignal(financial) {
+  if (!financial) return `<section class="financial-signal unavailable" aria-label="ANAF financial signal"><div class="financial-head"><strong>ANAF financial signal</strong><span>No annual statement found in the last ${FINANCIAL_LOOKBACK_YEARS} completed years</span></div></section>`;
+  const metrics = [
+    ["Net turnover", formatRon(financial.turnover)],
+    ["Net result", formatNetResult(financial.netResult)],
+    ["Current assets", formatRon(financial.currentAssets)],
+    ["Total debt", formatRon(financial.totalDebt)],
+    ["Average employees", financial.employees === null ? "Not stated" : String(financial.employees)],
+  ].map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("");
+  return `<section class="financial-signal risk-${escapeHtml(financial.risk.level)}" aria-label="ANAF financial signal for ${escapeHtml(financial.year)}"><div class="financial-head"><strong>Financial risk flag: ${escapeHtml(financial.risk.label)}</strong><span>Fiscal year ${escapeHtml(financial.year)} · RON</span></div><dl class="financial-data">${metrics}</dl><p>${escapeHtml(financial.risk.reason)} This uses current assets divided by total debt as a conservative review proxy because this ANAF report does not separate current liabilities. It is not a credit rating.</p></section>`;
+}
+
+function formatRon(value) {
+  if (value === null) return "Not stated";
+  return `${new Intl.NumberFormat("ro-RO", { maximumFractionDigits: 0 }).format(value)} RON`;
+}
+
+function formatNetResult(value) {
+  if (value === null) return "Not stated";
+  if (value < 0) return `${formatRon(Math.abs(value))} loss`;
+  if (value > 0) return `${formatRon(value)} profit`;
+  return "0 RON";
+}
+
+function formatRatio(value) { return `${value.toFixed(2)}x`; }
+
+function numberOrNull(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
 }
 
 function statusLabel(status) {

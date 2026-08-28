@@ -8,7 +8,7 @@
 
 **Who has the problem:** A Stock.estate business development manager who finds property developers for financing outreach.
 
-**The job this skill does:** It scans every configured city permit source, finds company-led multi-unit residential and mixed-use projects, enriches the companies, and applies a basic ANAF status filter.
+**The job this skill does:** It scans every configured city permit source, finds company-led multi-unit residential and mixed-use projects, enriches the companies, applies a basic ANAF status filter, and adds an annual financial risk flag for review.
 
 **Boundary:** It excludes natural persons, stops at an email draft, and makes no general company reputation claim.
 
@@ -21,11 +21,11 @@
 
 ## Show this — 25 seconds
 
-**Result:** A local HTML report of permit-backed developer leads. All six representative companies have a reviewed CUI and current ANAF result. Three have a sourced company website. Two have a role email from that website. Every ready lead has a prepared `mailto:` draft for human review.
+**Result:** A local HTML report of permit-backed developer leads. All six representative companies have a reviewed CUI, a current ANAF status result, and a 2025 financial statement. The financial review proxy flags three for higher liquidity concern, one for monitoring, and two for lower liquidity concern. Three have a sourced company website. Two have a role email from that website. Every ready lead has a prepared `mailto:` draft for human review.
 
-**Evidence:** Every card links to the municipality, CUI source, and ANAF method. It shows the permit, CUI, registration state, CAEN, VAT state, retrieval time, and filter reason.
+**Evidence:** Every card links to the municipality, CUI source, ANAF status method, ANAF financial method, and liquidity guide. It shows the permit, CUI, registration state, CAEN, VAT state, net turnover, net result, current assets, total debt, average employees, retrieval time, and filter reason.
 
-**Fallback output was produced:** 2026-08-28 at 19:44 EEST by running the JavaScript scanner against both live city sources and the public ANAF v9 service. The run completed in less than five seconds.
+**Fallback output was produced:** 2026-08-28 by running the JavaScript scanner against both live city sources, the public ANAF v9 service, and the ANAF annual financial service. The run completed in less than ten seconds.
 
 ## Evals — 10 seconds
 
@@ -39,4 +39,4 @@
 
 **Reusable on:** Every enabled city page in `demo/input/sources.json`. For a new company, the skill sends one research task to a web-search subagent, then the main agent reviews the CUI and website evidence.
 
-**Material limitation:** The company filter checks exact identity, fiscal inactivity, and removal. It does not check insolvency, court cases, ownership, sanctions, or general reputation. Four companies have no verified role email, so their `mailto:` links leave the recipient blank.
+**Material limitation:** The company filter checks exact identity, fiscal inactivity, and removal. The financial flag uses current assets divided by total debt because the ANAF annual report does not separate current liabilities. It is a conservative review proxy, not the standard general liquidity ratio or a credit rating. The skill does not check insolvency, court cases, ownership, sanctions, or general reputation. Four companies have no verified role email, so their `mailto:` links leave the recipient blank.

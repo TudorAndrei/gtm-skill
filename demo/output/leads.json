@@ -1,5 +1,5 @@
 {
-  "retrieved_at": "2026-08-28T16:44:43.334Z",
+  "retrieved_at": "2026-08-28T17:04:58.547Z",
   "stats": {
     "rows": 242,
     "newRows": 182,
@@ -11,6 +11,7 @@
   },
   "source_errors": [],
   "enrichment_errors": [],
+  "financial_warnings": [],
   "leads": [
     {
       "id": "oradea-autorizatii-2026:1139 / 20.08.2026",
@@ -25,7 +26,7 @@
         "reason": "The permit text states collective housing, apartments, a block, a housing complex, or multiple homes."
       },
       "sourceUrl": "https://oradea.ro/urbanism/acte-de-urbanism-emise/autorizatii/",
-      "retrievedAt": "2026-08-28T16:44:43.334Z",
+      "retrievedAt": "2026-08-28T17:04:58.547Z",
       "companyData": {
         "cui": 40664652,
         "identitySourceName": "ListaFirme company profile",
@@ -34,6 +35,24 @@
         "websiteUrl": "https://grandhillresidence.ro",
         "websiteSourceUrl": "https://grandhillresidence.ro/",
         "contactEmail": "vanzari@grandhillresidence.ro",
+        "financialData": {
+          "year": 2025,
+          "turnover": 1747085,
+          "netResult": 30908,
+          "currentAssets": 6777872,
+          "totalDebt": 28356297,
+          "employees": 0,
+          "risk": {
+            "level": "higher",
+            "label": "Higher liquidity concern",
+            "coverage": 0.23902528598850548,
+            "reason": "Current assets cover 0.24x of reported total debt."
+          },
+          "sourceName": "ANAF annual financial statements API v1",
+          "sourceUrl": "https://static.anaf.ro/static/10/Anaf/Informatii_R/doc_WS_Bilant_V1.txt",
+          "riskMethodName": "General liquidity interpretation guide",
+          "riskMethodUrl": "https://abctrainingconsulting.ro/lichiditatea-generala/"
+        },
         "officialName": "GRAND HILL RESIDENCE S.R.L.",
         "registrationState": "INREGISTRAT din data 19.02.2019",
         "registeredAt": "2019-02-19",
@@ -45,7 +64,7 @@
       "screening": {
         "status": "ready",
         "reason": "The CUI and legal name match. ANAF reports a registered company that is not fiscally inactive or removed.",
-        "checkedAt": "2026-08-28T16:44:43.334Z"
+        "checkedAt": "2026-08-28T17:04:58.547Z"
       }
     },
     {
@@ -61,7 +80,7 @@
         "reason": "The permit text states collective housing, apartments, a block, a housing complex, or multiple homes."
       },
       "sourceUrl": "https://oradea.ro/urbanism/acte-de-urbanism-emise/autorizatii/",
-      "retrievedAt": "2026-08-28T16:44:43.334Z",
+      "retrievedAt": "2026-08-28T17:04:58.547Z",
       "companyData": {
         "cui": 26155181,
         "identitySourceName": "ListaFirme company profile",
@@ -70,6 +89,24 @@
         "websiteUrl": "https://www.termoproedil.ro/",
         "websiteSourceUrl": "https://www.apaoradea.ro/licitatii/anunturi/2022/AA/SCNA1071522_20_06_2022.pdf",
         "contactEmail": null,
+        "financialData": {
+          "year": 2025,
+          "turnover": 108680917,
+          "netResult": 16092211,
+          "currentAssets": 47468353,
+          "totalDebt": 45561955,
+          "employees": 125,
+          "risk": {
+            "level": "monitor",
+            "label": "Monitor liquidity",
+            "coverage": 1.0418418832115524,
+            "reason": "Current assets cover 1.04x of reported total debt."
+          },
+          "sourceName": "ANAF annual financial statements API v1",
+          "sourceUrl": "https://static.anaf.ro/static/10/Anaf/Informatii_R/doc_WS_Bilant_V1.txt",
+          "riskMethodName": "General liquidity interpretation guide",
+          "riskMethodUrl": "https://abctrainingconsulting.ro/lichiditatea-generala/"
+        },
         "officialName": "TERMOPRO EDIL SRL",
         "registrationState": "INREGISTRAT din data 28.10.2009",
         "registeredAt": "2009-10-28",
@@ -81,7 +118,7 @@
       "screening": {
         "status": "ready",
         "reason": "The CUI and legal name match. ANAF reports a registered company that is not fiscally inactive or removed.",
-        "checkedAt": "2026-08-28T16:44:43.334Z"
+        "checkedAt": "2026-08-28T17:04:58.547Z"
       }
     },
     {
@@ -97,7 +134,7 @@
         "reason": "The permit text states residential and commercial or office use."
       },
       "sourceUrl": "https://oradea.ro/urbanism/acte-de-urbanism-emise/autorizatii/",
-      "retrievedAt": "2026-08-28T16:44:43.334Z",
+      "retrievedAt": "2026-08-28T17:04:58.547Z",
       "companyData": {
         "cui": 15877382,
         "identitySourceName": "ListaFirme company profile",
@@ -106,6 +143,24 @@
         "websiteUrl": "https://www.investcert.ro/",
         "websiteSourceUrl": "https://www.investcert.ro/",
         "contactEmail": "contact@investcert.ro",
+        "financialData": {
+          "year": 2025,
+          "turnover": 412253866,
+          "netResult": 26925218,
+          "currentAssets": 160958054,
+          "totalDebt": 94574734,
+          "employees": 78,
+          "risk": {
+            "level": "lower",
+            "label": "Lower liquidity concern",
+            "coverage": 1.7019138959460356,
+            "reason": "Current assets cover 1.70x of reported total debt."
+          },
+          "sourceName": "ANAF annual financial statements API v1",
+          "sourceUrl": "https://static.anaf.ro/static/10/Anaf/Informatii_R/doc_WS_Bilant_V1.txt",
+          "riskMethodName": "General liquidity interpretation guide",
+          "riskMethodUrl": "https://abctrainingconsulting.ro/lichiditatea-generala/"
+        },
         "officialName": "CERTINVEST SRL",
         "registrationState": "INREGISTRAT din data 06.11.2003",
         "registeredAt": "2003-11-06",
@@ -117,7 +172,7 @@
       "screening": {
         "status": "ready",
         "reason": "The CUI and legal name match. ANAF reports a registered company that is not fiscally inactive or removed.",
-        "checkedAt": "2026-08-28T16:44:43.334Z"
+        "checkedAt": "2026-08-28T17:04:58.547Z"
       }
     },
     {
@@ -133,7 +188,7 @@
         "reason": "The permit text states collective housing, apartments, a block, a housing complex, or multiple homes."
       },
       "sourceUrl": "https://oradea.ro/urbanism/acte-de-urbanism-emise/autorizatii/",
-      "retrievedAt": "2026-08-28T16:44:43.334Z",
+      "retrievedAt": "2026-08-28T17:04:58.547Z",
       "companyData": {
         "cui": 48021199,
         "identitySourceName": "Termene company profile",
@@ -142,6 +197,24 @@
         "websiteUrl": null,
         "websiteSourceUrl": null,
         "contactEmail": null,
+        "financialData": {
+          "year": 2025,
+          "turnover": 22137,
+          "netResult": -89717,
+          "currentAssets": 60181,
+          "totalDebt": 2049233,
+          "employees": 0,
+          "risk": {
+            "level": "higher",
+            "label": "Higher liquidity concern",
+            "coverage": 0.029367573135900115,
+            "reason": "Current assets cover 0.03x of reported total debt."
+          },
+          "sourceName": "ANAF annual financial statements API v1",
+          "sourceUrl": "https://static.anaf.ro/static/10/Anaf/Informatii_R/doc_WS_Bilant_V1.txt",
+          "riskMethodName": "General liquidity interpretation guide",
+          "riskMethodUrl": "https://abctrainingconsulting.ro/lichiditatea-generala/"
+        },
         "officialName": "OLD CENTRAL RESIDENCES S.R.L.",
         "registrationState": "INREGISTRAT din data 20.04.2023",
         "registeredAt": "2023-04-20",
@@ -153,7 +226,7 @@
       "screening": {
         "status": "ready",
         "reason": "The CUI and legal name match. ANAF reports a registered company that is not fiscally inactive or removed.",
-        "checkedAt": "2026-08-28T16:44:43.334Z"
+        "checkedAt": "2026-08-28T17:04:58.547Z"
       }
     },
     {
@@ -169,7 +242,7 @@
         "reason": "The permit text states collective housing, apartments, a block, a housing complex, or multiple homes."
       },
       "sourceUrl": "https://oradea.ro/urbanism/acte-de-urbanism-emise/autorizatii/",
-      "retrievedAt": "2026-08-28T16:44:43.334Z",
+      "retrievedAt": "2026-08-28T17:04:58.547Z",
       "companyData": {
         "cui": 42990574,
         "identitySourceName": "ListaFirme company profile",
@@ -178,6 +251,24 @@
         "websiteUrl": null,
         "websiteSourceUrl": null,
         "contactEmail": null,
+        "financialData": {
+          "year": 2025,
+          "turnover": 2459515,
+          "netResult": 826987,
+          "currentAssets": 1451750,
+          "totalDebt": 534830,
+          "employees": 4,
+          "risk": {
+            "level": "lower",
+            "label": "Lower liquidity concern",
+            "coverage": 2.714413925920386,
+            "reason": "Current assets cover 2.71x of reported total debt."
+          },
+          "sourceName": "ANAF annual financial statements API v1",
+          "sourceUrl": "https://static.anaf.ro/static/10/Anaf/Informatii_R/doc_WS_Bilant_V1.txt",
+          "riskMethodName": "General liquidity interpretation guide",
+          "riskMethodUrl": "https://abctrainingconsulting.ro/lichiditatea-generala/"
+        },
         "officialName": "BITOREH S.R.L.",
         "registrationState": "INREGISTRAT din data 01.09.2020",
         "registeredAt": "2020-09-01",
@@ -189,7 +280,7 @@
       "screening": {
         "status": "ready",
         "reason": "The CUI and legal name match. ANAF reports a registered company that is not fiscally inactive or removed.",
-        "checkedAt": "2026-08-28T16:44:43.334Z"
+        "checkedAt": "2026-08-28T17:04:58.547Z"
       }
     },
     {
@@ -205,7 +296,7 @@
         "reason": "The permit text states collective housing, apartments, a block, a housing complex, or multiple homes."
       },
       "sourceUrl": "https://primăria-popești-leordeni.ro/primarie/urbanism/ac-2026",
-      "retrievedAt": "2026-08-28T16:44:43.334Z",
+      "retrievedAt": "2026-08-28T17:04:58.547Z",
       "companyData": {
         "cui": 50415551,
         "identitySourceName": "Termene company profile",
@@ -214,6 +305,24 @@
         "websiteUrl": null,
         "websiteSourceUrl": null,
         "contactEmail": null,
+        "financialData": {
+          "year": 2025,
+          "turnover": 500378,
+          "netResult": 16806,
+          "currentAssets": 8589703,
+          "totalDebt": 26960626,
+          "employees": 1,
+          "risk": {
+            "level": "higher",
+            "label": "Higher liquidity concern",
+            "coverage": 0.31860176392046685,
+            "reason": "Current assets cover 0.32x of reported total debt."
+          },
+          "sourceName": "ANAF annual financial statements API v1",
+          "sourceUrl": "https://static.anaf.ro/static/10/Anaf/Informatii_R/doc_WS_Bilant_V1.txt",
+          "riskMethodName": "General liquidity interpretation guide",
+          "riskMethodUrl": "https://abctrainingconsulting.ro/lichiditatea-generala/"
+        },
         "officialName": "MIMTA S.R.L.",
         "registrationState": "INREGISTRAT din data 05.08.2024",
         "registeredAt": "2024-08-06",
@@ -225,7 +334,7 @@
       "screening": {
         "status": "ready",
         "reason": "The CUI and legal name match. ANAF reports a registered company that is not fiscally inactive or removed.",
-        "checkedAt": "2026-08-28T16:44:43.334Z"
+        "checkedAt": "2026-08-28T17:04:58.547Z"
       }
     }
   ]

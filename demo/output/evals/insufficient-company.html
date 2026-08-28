@@ -23,9 +23,7 @@
     body {
       margin: 0;
       color: var(--ink);
-      background:
-        linear-gradient(90deg, transparent 0 31px, rgba(23,105,224,.08) 32px, transparent 33px),
-        var(--paper);
+      background: var(--paper);
       font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
       line-height: 1.5;
     }
@@ -68,6 +66,18 @@
     .company-data div { min-width: 0; padding: 10px 12px; background: var(--paper); }
     .company-data dt { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
     .company-data dd { margin: 3px 0 0; overflow-wrap: anywhere; font-size: 13px; font-weight: 700; }
+    .financial-signal { margin: 0 0 16px; border: 1px solid var(--line); border-left: 4px solid var(--blue); background: #f4f8ff; }
+    .financial-signal.risk-lower { border-left-color: var(--green); background: var(--green-soft); }
+    .financial-signal.risk-monitor { border-left-color: var(--amber); background: #fff7e8; }
+    .financial-signal.risk-higher { border-left-color: var(--red); background: var(--red-soft); }
+    .financial-signal.risk-unknown, .financial-signal.unavailable { border-left-color: var(--muted); background: var(--paper); }
+    .financial-head { display: flex; gap: 12px; justify-content: space-between; padding: 11px 13px; }
+    .financial-head span { color: var(--muted); font-size: 12px; }
+    .financial-data { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; margin: 0; border-top: 1px solid var(--line); background: var(--line); }
+    .financial-data div { min-width: 0; padding: 10px 12px; background: rgba(255,255,255,.72); }
+    .financial-data dt { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .financial-data dd { margin: 3px 0 0; overflow-wrap: anywhere; font-size: 13px; font-weight: 700; }
+    .financial-signal > p { margin: 0; padding: 10px 13px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
     .company-missing, .screening { margin: 0 0 16px; padding: 11px 13px; background: #fff7e8; font-size: 14px; }
     .evidence { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
     .evidence a { color: var(--blue); font-weight: 700; }
@@ -88,6 +98,9 @@
       .lead-head { display: block; }
       .tags { justify-content: start; margin-top: 10px; }
       .company-data { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .financial-head { display: block; }
+      .financial-head span { display: block; margin-top: 3px; }
+      .financial-data { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (prefers-reduced-motion: no-preference) {
       .lead { animation: enter .35s ease-out both; }
@@ -102,13 +115,13 @@
         <p class="eyebrow">Stock.estate · permit signal desk</p>
         <h1>New projects worth a financing review</h1>
       </div>
-      <div class="run-id">Retrieved 2026-08-28T16:40:48.295Z<br>1 configured sources</div>
+      <div class="run-id">Retrieved 2026-08-28T17:05:58.615Z<br>1 configured sources</div>
     </header>
     <section class="summary" aria-label="Scan summary"><div class="metric"><strong>0</strong><span>ready for outreach review</span></div><div class="metric"><strong>0</strong><span>need company review</span></div><div class="metric"><strong>1</strong><span>municipal sources checked</span></div></section>
     <aside class="notice"><p>The status filter checks exact company identity, fiscal inactivity, and removal in the ANAF registry. It does not check insolvency, court cases, owners, or general reputation. 1 new row had no clear legal entity and was excluded as insufficient company evidence.</p></aside>
     <div class="results"><div class="empty"><h2>No new matching permits</h2><p>The scan completed. Check the retrieval notice and exclusion counts above.</p></div></div>
     <footer>
-      Permit data is direct municipal evidence. The ANAF check covers identity and basic fiscal status only. It is not a full due-diligence check. Review every company and email draft before outreach.
+      Permit data is direct municipal evidence. ANAF supplies identity, basic fiscal status, and annual financial figures. The financial risk flag is a review proxy, not a credit rating or full due-diligence check. Review every company and email draft before outreach.
     </footer>
   </main>
 </body>

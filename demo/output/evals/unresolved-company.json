@@ -1,5 +1,5 @@
 {
-  "retrieved_at": "2026-08-28T16:40:48.301Z",
+  "retrieved_at": "2026-08-28T17:05:58.627Z",
   "stats": {
     "rows": 1,
     "newRows": 1,
@@ -11,6 +11,7 @@
   },
   "source_errors": [],
   "enrichment_errors": [],
+  "financial_warnings": [],
   "leads": [
     {
       "id": "unresolved-company:1018 / 03.08.2026",
@@ -25,12 +26,12 @@
         "reason": "The permit text states collective housing, apartments, a block, a housing complex, or multiple homes."
       },
       "sourceUrl": "https://oradea.ro/urbanism/acte-de-urbanism-emise/autorizatii/",
-      "retrievedAt": "2026-08-28T16:40:48.301Z",
+      "retrievedAt": "2026-08-28T17:05:58.627Z",
       "companyData": null,
       "screening": {
         "status": "needs-review",
         "reason": "No reviewed CUI evidence matches this company name.",
-        "checkedAt": "2026-08-28T16:40:48.301Z"
+        "checkedAt": "2026-08-28T17:05:58.627Z"
       }
     }
   ]
