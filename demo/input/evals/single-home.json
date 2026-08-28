@@ -1,0 +1,11 @@
+{
+  "sources": [{
+    "id": "single-home",
+    "city": "Popești-Leordeni",
+    "url": "https://primăria-popești-leordeni.ro/primarie/urbanism/ac-2026",
+    "parser": "single-table",
+    "fixture": "demo/input/evals/single-home.html",
+    "initial_since": "2026-03-01",
+    "enabled": true
+  }]
+}

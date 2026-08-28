@@ -1,18 +1,18 @@
 {
   "schema_version": 2,
   "team": {
-    "name": "TODO team name",
-    "members": ["TODO member 1"]
+    "name": "Signal Obscura",
+    "members": ["Stefan Stoica", "Tudor-Andrei Dumitrascu"]
   },
-  "track": "TODO one of: ai-search-optimization | personalized-growth-engines | churn-detection | synthetic-buyer-simulations | plg-automation | multi-agent-orchestration | custom",
-  "problem": "TODO one sentence: who has what GTM problem and what the skill produces",
-  "entry_skill": ".agents/skills/TODO-skill-name/SKILL.md",
+  "track": "personalized-growth-engines",
+  "problem": "A Stock.estate business development manager needs a sourced and company-checked report of new multi-unit residential and mixed-use construction permits for financing outreach.",
+  "entry_skill": ".agents/skills/property-permit-leads/SKILL.md",
   "skills": [
-    { "path": ".agents/skills/TODO-skill-name/SKILL.md", "role": "TODO the one job this skill owns" }
+    { "path": ".agents/skills/property-permit-leads/SKILL.md", "role": "Find matching permits, enrich and screen the companies, and write the review report" }
   ],
   "seed_prompt": "demo/seed-prompt.md",
-  "input": "demo/input/TODO-file",
-  "output": "demo/output/TODO-file",
+  "input": "demo/input/sources.json",
+  "output": "demo/output/leads.html",
   "evals": "demo/evals.md",
   "run_sheet": "DEMO.md"
 }

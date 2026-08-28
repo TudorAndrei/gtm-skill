@@ -1,0 +1,21 @@
+{
+  "sources": [
+    {
+      "id": "popesti-leordeni-ac-2026",
+      "city": "Popești-Leordeni",
+      "url": "https://primăria-popești-leordeni.ro/primarie/urbanism/ac-2026",
+      "parser": "single-table",
+      "initial_since": "2026-03-01",
+      "enabled": true
+    },
+    {
+      "id": "oradea-autorizatii-2026",
+      "city": "Oradea",
+      "url": "https://oradea.ro/urbanism/acte-de-urbanism-emise/autorizatii/",
+      "parser": "paged-table",
+      "initial_since": "2026-08-01",
+      "max_pages": 12,
+      "enabled": true
+    }
+  ]
+}

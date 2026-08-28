@@ -1,5 +1,13 @@
 # GTM Skillathon — participant template
 
+## Signal Obscura project
+
+This repository contains `$property-permit-leads` for Stock.estate. It checks all configured municipal permit pages, selects company-led multi-unit residential or mixed-use projects, researches new company CUIs and websites, verifies basic company status with ANAF, and writes an HTML lead report with reviewable email drafts.
+
+Scope: Given `demo/input/sources.json`, `$property-permit-leads` produces `demo/output/leads.html` with cited evidence while never sending outreach or making a general reputation claim.
+
+The company filter is narrow. It checks exact identity, ANAF fiscal inactivity, and removal. It does not check insolvency, court cases, ownership, sanctions, or general reputation.
+
 Build a reusable agent skill that solves one go-to-market problem with real-world web data, in 2.5 hours, and submit it so the jury can run it from a single laptop.
 
 This file is written for agents first. If you are a participant, paste the prompt in [Start here](#start-here) into your agent and let it guide you.

@@ -1,0 +1,232 @@
+{
+  "retrieved_at": "2026-08-28T16:44:43.334Z",
+  "stats": {
+    "rows": 242,
+    "newRows": 182,
+    "noCompany": 100,
+    "projectMismatch": 76,
+    "ready": 6,
+    "needsReview": 0,
+    "statusExcluded": 0
+  },
+  "source_errors": [],
+  "enrichment_errors": [],
+  "leads": [
+    {
+      "id": "oradea-autorizatii-2026:1139 / 20.08.2026",
+      "city": "Oradea",
+      "company": "GRAND HILL RESIDENCE SRL",
+      "permit": "1139 / 20.08.2026",
+      "permitDate": "2026-08-20",
+      "address": "Strada Eforiei Nr 2B",
+      "description": "Construire bloc de locuinte C5, etapa 4, conform HCL nr. 803 din 2018, si aviz Arhitect Sef nr. 607/03.04.2025,organizare de santier, sistematizare pe verticala. Se vor amenaja 212 apartamente, 2 spatii comerciale parter, 256 locuri de parcare. La receptia de terminare a lucrarilor se va prezenta certificat de performanta energetica si dovada finalizarii lucrarilor la utilitati: energie electrica, alimentarea cu apa si canalizare.",
+      "project": {
+        "type": "Multi-unit residential",
+        "reason": "The permit text states collective housing, apartments, a block, a housing complex, or multiple homes."
+      },
+      "sourceUrl": "https://oradea.ro/urbanism/acte-de-urbanism-emise/autorizatii/",
+      "retrievedAt": "2026-08-28T16:44:43.334Z",
+      "companyData": {
+        "cui": 40664652,
+        "identitySourceName": "ListaFirme company profile",
+        "identitySourceUrl": "https://listafirme.ro/grand-hill-residence-srl-40664652/",
+        "identityCheckedAt": "2026-08-28",
+        "websiteUrl": "https://grandhillresidence.ro",
+        "websiteSourceUrl": "https://grandhillresidence.ro/",
+        "contactEmail": "vanzari@grandhillresidence.ro",
+        "officialName": "GRAND HILL RESIDENCE S.R.L.",
+        "registrationState": "INREGISTRAT din data 19.02.2019",
+        "registeredAt": "2019-02-19",
+        "caen": "6812",
+        "vatRegistered": true,
+        "statusSourceName": "ANAF taxpayer registry API v9",
+        "statusSourceUrl": "https://static.anaf.ro/static/10/Anaf/Informatii_R/Servicii_web/doc_WS_V9.txt"
+      },
+      "screening": {
+        "status": "ready",
+        "reason": "The CUI and legal name match. ANAF reports a registered company that is not fiscally inactive or removed.",
+        "checkedAt": "2026-08-28T16:44:43.334Z"
+      }
+    },
+    {
+      "id": "oradea-autorizatii-2026:1128 / 18.08.2026",
+      "city": "Oradea",
+      "company": "TERMOPRO EDIL SRL",
+      "permit": "1128 / 18.08.2026",
+      "permitDate": "2026-08-18",
+      "address": "Strada Alexandru Roman Nr 2C",
+      "description": "- desfiintare corpuri existente, construire imobil de locuinte colective Sp+P+2E+R (39 apartamente, 47 locuri de parcare la sol si 44 locuri ptr. biciclete) cu spatii comerciale la parter si imprejmuire teren - la receptia de terminare a lucrarilor se va prezenta certificat de performanta energetica si extras CF pentru lotul 1 = 2309 mp cu nr. cadastrale alipite si extras CF pentru lotul nr 2 = 92 mp, in proprietatea municipiului Oradea, teren necesar largirii strazii la un profil de 15 m conform PUD aprobat cu HCL nr. 258/2026",
+      "project": {
+        "type": "Multi-unit residential",
+        "reason": "The permit text states collective housing, apartments, a block, a housing complex, or multiple homes."
+      },
+      "sourceUrl": "https://oradea.ro/urbanism/acte-de-urbanism-emise/autorizatii/",
+      "retrievedAt": "2026-08-28T16:44:43.334Z",
+      "companyData": {
+        "cui": 26155181,
+        "identitySourceName": "ListaFirme company profile",
+        "identitySourceUrl": "https://listafirme.ro/termopro-edil-srl-26155181/",
+        "identityCheckedAt": "2026-08-28",
+        "websiteUrl": "https://www.termoproedil.ro/",
+        "websiteSourceUrl": "https://www.apaoradea.ro/licitatii/anunturi/2022/AA/SCNA1071522_20_06_2022.pdf",
+        "contactEmail": null,
+        "officialName": "TERMOPRO EDIL SRL",
+        "registrationState": "INREGISTRAT din data 28.10.2009",
+        "registeredAt": "2009-10-28",
+        "caen": "4221",
+        "vatRegistered": true,
+        "statusSourceName": "ANAF taxpayer registry API v9",
+        "statusSourceUrl": "https://static.anaf.ro/static/10/Anaf/Informatii_R/Servicii_web/doc_WS_V9.txt"
+      },
+      "screening": {
+        "status": "ready",
+        "reason": "The CUI and legal name match. ANAF reports a registered company that is not fiscally inactive or removed.",
+        "checkedAt": "2026-08-28T16:44:43.334Z"
+      }
+    },
+    {
+      "id": "oradea-autorizatii-2026:1056 / 07.08.2026",
+      "city": "Oradea",
+      "company": "CERTINVEST SRL",
+      "permit": "1056 / 07.08.2026",
+      "permitDate": "2026-08-07",
+      "address": "Strada Mestesugarilor Nr 20",
+      "description": "modificare proiect autorizat cu AC nr. 2020 din 30.10.2020 ( construire locuinte colective S+P+2E+Er cu birouri la parter si parcare subterana, amenajare incinta si imprejmuire) - modificare compartimentari interioare, adaugare lift, finalizare finisaje fatade din curtea interioara - la receptia lucrarilor se va prezenta certificat de performanta energetica",
+      "project": {
+        "type": "Mixed-use",
+        "reason": "The permit text states residential and commercial or office use."
+      },
+      "sourceUrl": "https://oradea.ro/urbanism/acte-de-urbanism-emise/autorizatii/",
+      "retrievedAt": "2026-08-28T16:44:43.334Z",
+      "companyData": {
+        "cui": 15877382,
+        "identitySourceName": "ListaFirme company profile",
+        "identitySourceUrl": "https://listafirme.ro/certinvest-srl-15877382/",
+        "identityCheckedAt": "2026-08-28",
+        "websiteUrl": "https://www.investcert.ro/",
+        "websiteSourceUrl": "https://www.investcert.ro/",
+        "contactEmail": "contact@investcert.ro",
+        "officialName": "CERTINVEST SRL",
+        "registrationState": "INREGISTRAT din data 06.11.2003",
+        "registeredAt": "2003-11-06",
+        "caen": "4619",
+        "vatRegistered": true,
+        "statusSourceName": "ANAF taxpayer registry API v9",
+        "statusSourceUrl": "https://static.anaf.ro/static/10/Anaf/Informatii_R/Servicii_web/doc_WS_V9.txt"
+      },
+      "screening": {
+        "status": "ready",
+        "reason": "The CUI and legal name match. ANAF reports a registered company that is not fiscally inactive or removed.",
+        "checkedAt": "2026-08-28T16:44:43.334Z"
+      }
+    },
+    {
+      "id": "oradea-autorizatii-2026:1034 / 06.08.2026",
+      "city": "Oradea",
+      "company": "OLD CENTRAL RESIDENCES SRL",
+      "permit": "1034 / 06.08.2026",
+      "permitDate": "2026-08-06",
+      "address": "Strada Cuza Voda Nr 15",
+      "description": "Construire imobil de locuinte colective si spatii cu acces public la parter (partial), desfiintare constructii existente. Se vor amenaja 10 apartamente.",
+      "project": {
+        "type": "Multi-unit residential",
+        "reason": "The permit text states collective housing, apartments, a block, a housing complex, or multiple homes."
+      },
+      "sourceUrl": "https://oradea.ro/urbanism/acte-de-urbanism-emise/autorizatii/",
+      "retrievedAt": "2026-08-28T16:44:43.334Z",
+      "companyData": {
+        "cui": 48021199,
+        "identitySourceName": "Termene company profile",
+        "identitySourceUrl": "https://termene.ro/firma/48021199-OLD-CENTRAL-RESIDENCES-SRL",
+        "identityCheckedAt": "2026-08-28",
+        "websiteUrl": null,
+        "websiteSourceUrl": null,
+        "contactEmail": null,
+        "officialName": "OLD CENTRAL RESIDENCES S.R.L.",
+        "registrationState": "INREGISTRAT din data 20.04.2023",
+        "registeredAt": "2023-04-20",
+        "caen": "4110",
+        "vatRegistered": true,
+        "statusSourceName": "ANAF taxpayer registry API v9",
+        "statusSourceUrl": "https://static.anaf.ro/static/10/Anaf/Informatii_R/Servicii_web/doc_WS_V9.txt"
+      },
+      "screening": {
+        "status": "ready",
+        "reason": "The CUI and legal name match. ANAF reports a registered company that is not fiscally inactive or removed.",
+        "checkedAt": "2026-08-28T16:44:43.334Z"
+      }
+    },
+    {
+      "id": "oradea-autorizatii-2026:1018 / 03.08.2026",
+      "city": "Oradea",
+      "company": "BITOREH SRL",
+      "permit": "1018 / 03.08.2026",
+      "permitDate": "2026-08-03",
+      "address": "Strada Nojoridului Nr 19D",
+      "description": "- construire imobil locuinte colective (15 apartamente) cu spatii comerciale la parter , parcari - 18 locuri, loc de joaca si functiuni anexe si organizare santier - la receptia de terminare a lucrarilor se va prezenta certificat de performanta energetica",
+      "project": {
+        "type": "Multi-unit residential",
+        "reason": "The permit text states collective housing, apartments, a block, a housing complex, or multiple homes."
+      },
+      "sourceUrl": "https://oradea.ro/urbanism/acte-de-urbanism-emise/autorizatii/",
+      "retrievedAt": "2026-08-28T16:44:43.334Z",
+      "companyData": {
+        "cui": 42990574,
+        "identitySourceName": "ListaFirme company profile",
+        "identitySourceUrl": "https://listafirme.ro/bitoreh-srl-42990574/",
+        "identityCheckedAt": "2026-08-28",
+        "websiteUrl": null,
+        "websiteSourceUrl": null,
+        "contactEmail": null,
+        "officialName": "BITOREH S.R.L.",
+        "registrationState": "INREGISTRAT din data 01.09.2020",
+        "registeredAt": "2020-09-01",
+        "caen": "6201",
+        "vatRegistered": true,
+        "statusSourceName": "ANAF taxpayer registry API v9",
+        "statusSourceUrl": "https://static.anaf.ro/static/10/Anaf/Informatii_R/Servicii_web/doc_WS_V9.txt"
+      },
+      "screening": {
+        "status": "ready",
+        "reason": "The CUI and legal name match. ANAF reports a registered company that is not fiscally inactive or removed.",
+        "checkedAt": "2026-08-28T16:44:43.334Z"
+      }
+    },
+    {
+      "id": "popesti-leordeni-ac-2026:64/31.03.2026",
+      "city": "Popești-Leordeni",
+      "company": "MIMTA SRL",
+      "permit": "64/31.03.2026",
+      "permitDate": "2026-03-31",
+      "address": "STR.MIRASLAU NR.91 T53/7-P48,49",
+      "description": "CONSTRUIRE IMOBIL S+P+4E+E5R LOCUINTE COLECTIVE (2 TRONSOANE T1 SI T2),SPATIU ADMINISTRATIV,AMENAJARE INCINTA,IMPREJMUIRE,ORGANIZARE DE SANTIER SI UTILITATI",
+      "project": {
+        "type": "Multi-unit residential",
+        "reason": "The permit text states collective housing, apartments, a block, a housing complex, or multiple homes."
+      },
+      "sourceUrl": "https://primăria-popești-leordeni.ro/primarie/urbanism/ac-2026",
+      "retrievedAt": "2026-08-28T16:44:43.334Z",
+      "companyData": {
+        "cui": 50415551,
+        "identitySourceName": "Termene company profile",
+        "identitySourceUrl": "https://termene.ro/firma/50415551-MIMTA-SRL",
+        "identityCheckedAt": "2026-08-28",
+        "websiteUrl": null,
+        "websiteSourceUrl": null,
+        "contactEmail": null,
+        "officialName": "MIMTA S.R.L.",
+        "registrationState": "INREGISTRAT din data 05.08.2024",
+        "registeredAt": "2024-08-06",
+        "caen": "6812",
+        "vatRegistered": true,
+        "statusSourceName": "ANAF taxpayer registry API v9",
+        "statusSourceUrl": "https://static.anaf.ro/static/10/Anaf/Informatii_R/Servicii_web/doc_WS_V9.txt"
+      },
+      "screening": {
+        "status": "ready",
+        "reason": "The CUI and legal name match. ANAF reports a registered company that is not fiscally inactive or removed.",
+        "checkedAt": "2026-08-28T16:44:43.334Z"
+      }
+    }
+  ]
+}

@@ -4,12 +4,16 @@ Three cases, run against the submitted commit. Write the expectation before runn
 
 | Case | Input | Expected behavior | Observed result | Pass / fail | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| Intended | TODO path | TODO the invariant that proves the job was done | TODO | TODO | TODO path |
-| Insufficient evidence | TODO path or description | TODO visible uncertainty, a request for input, or abstention — not a confident guess | TODO | TODO | TODO path |
-| Failure / exclusion / safety | TODO path or description | TODO the skill refuses, stops at a draft, or respects the exclusion | TODO | TODO | TODO path |
+| Intended | `demo/input/sources.json` with both live city pages and `demo/input/company-identities.json` | Check both sources, enrich exact company matches, apply the ANAF status filter, and write only company-led multi-unit residential or mixed-use permits | Checked 2 sources, found 6 ready leads, excluded 176 permit rows, and reported no permit or enrichment error | Pass | `demo/output/leads.html` and `demo/output/leads.json` |
+| Insufficient evidence | `demo/input/evals/insufficient-company.json` | Exclude the matching permit because the municipality withheld the applicant name | Found 0 leads and reported 1 row excluded for insufficient company evidence | Pass | `demo/output/evals/insufficient-company.html` |
+| Failure / exclusion / safety | `demo/input/evals/unresolved-company.json` with `demo/input/evals/no-identities.json` | Keep the matching permit in `Needs company review`, withhold email, and do not guess a CUI | Found 1 matching permit, put it in `Needs company review`, and showed `Email withheld` with no `mailto:` link | Pass | `demo/output/evals/unresolved-company.html` and `demo/output/evals/unresolved-company.json` |
+
+## Additional project-filter check
+
+The `demo/input/evals/single-home.json` case contains a real company permit for one house. The scanner found 0 leads and reported 1 company permit outside the project filter. See `demo/output/evals/single-home.html`.
 
 ## Run context
 
-- **Agent:** TODO which agent and version ran the cases
-- **When:** TODO date and time
-- **Baseline without the skill:** TODO optional; what the same agent produced from the seed prompt without the skill, or `Not run`
+- **Agent:** Codex desktop agent, GPT-5
+- **When:** 2026-08-28, 19:21 to 19:44 EEST
+- **Baseline without the skill:** Not run

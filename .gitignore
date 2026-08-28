@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 *.local
+.permit-leads-state.json
 
 node_modules/
 dist/

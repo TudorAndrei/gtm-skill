@@ -1,0 +1,55 @@
+{
+  "reviewed_at": "2026-08-28",
+  "companies": [
+    {
+      "company": "GRAND HILL RESIDENCE SRL",
+      "cui": 40664652,
+      "source_name": "ListaFirme company profile",
+      "source_url": "https://listafirme.ro/grand-hill-residence-srl-40664652/",
+      "checked_at": "2026-08-28",
+      "website_url": "https://grandhillresidence.ro",
+      "website_source_url": "https://grandhillresidence.ro/",
+      "contact_email": "vanzari@grandhillresidence.ro"
+    },
+    {
+      "company": "TERMOPRO EDIL SRL",
+      "cui": 26155181,
+      "source_name": "ListaFirme company profile",
+      "source_url": "https://listafirme.ro/termopro-edil-srl-26155181/",
+      "checked_at": "2026-08-28",
+      "website_url": "https://www.termoproedil.ro/",
+      "website_source_url": "https://www.apaoradea.ro/licitatii/anunturi/2022/AA/SCNA1071522_20_06_2022.pdf"
+    },
+    {
+      "company": "CERTINVEST SRL",
+      "cui": 15877382,
+      "source_name": "ListaFirme company profile",
+      "source_url": "https://listafirme.ro/certinvest-srl-15877382/",
+      "checked_at": "2026-08-28",
+      "website_url": "https://www.investcert.ro/",
+      "website_source_url": "https://www.investcert.ro/",
+      "contact_email": "contact@investcert.ro"
+    },
+    {
+      "company": "OLD CENTRAL RESIDENCES SRL",
+      "cui": 48021199,
+      "source_name": "Termene company profile",
+      "source_url": "https://termene.ro/firma/48021199-OLD-CENTRAL-RESIDENCES-SRL",
+      "checked_at": "2026-08-28"
+    },
+    {
+      "company": "BITOREH SRL",
+      "cui": 42990574,
+      "source_name": "ListaFirme company profile",
+      "source_url": "https://listafirme.ro/bitoreh-srl-42990574/",
+      "checked_at": "2026-08-28"
+    },
+    {
+      "company": "MIMTA SRL",
+      "cui": 50415551,
+      "source_name": "Termene company profile",
+      "source_url": "https://termene.ro/firma/50415551-MIMTA-SRL",
+      "checked_at": "2026-08-28"
+    }
+  ]
+}

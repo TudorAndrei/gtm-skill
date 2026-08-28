@@ -1,0 +1,15 @@
+{
+  "retrieved_at": "2026-08-28T16:40:48.308Z",
+  "stats": {
+    "rows": 1,
+    "newRows": 1,
+    "noCompany": 0,
+    "projectMismatch": 1,
+    "ready": 0,
+    "needsReview": 0,
+    "statusExcluded": 0
+  },
+  "source_errors": [],
+  "enrichment_errors": [],
+  "leads": []
+}

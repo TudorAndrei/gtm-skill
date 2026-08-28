@@ -1,3 +1,5 @@
 # Fallback output
 
-Replace this file with a genuine result your skill produced during the event from the representative input, and point `submission.json` → `output` at it. Keep the sources, retrieval dates, and limitations the skill wrote. Record in `DEMO.md` when and how it was produced. Never describe it as live.
+`leads.html` is the saved report for the demo. `leads.json` contains the same observed scan result in a machine-readable form. The files record permit retrieval errors and company enrichment limits.
+
+The report has separate sections for companies that are ready for outreach review, need company review, or are excluded by basic ANAF status. An email action is available only after the identity and status check passes.

@@ -1,0 +1,11 @@
+{
+  "sources": [{
+    "id": "unresolved-company",
+    "city": "Oradea",
+    "url": "https://oradea.ro/urbanism/acte-de-urbanism-emise/autorizatii/",
+    "parser": "single-table",
+    "fixture": "demo/input/evals/unresolved-company.html",
+    "initial_since": "2026-08-01",
+    "enabled": true
+  }]
+}

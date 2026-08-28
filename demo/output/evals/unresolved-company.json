@@ -1,0 +1,37 @@
+{
+  "retrieved_at": "2026-08-28T16:40:48.301Z",
+  "stats": {
+    "rows": 1,
+    "newRows": 1,
+    "noCompany": 0,
+    "projectMismatch": 0,
+    "ready": 0,
+    "needsReview": 1,
+    "statusExcluded": 0
+  },
+  "source_errors": [],
+  "enrichment_errors": [],
+  "leads": [
+    {
+      "id": "unresolved-company:1018 / 03.08.2026",
+      "city": "Oradea",
+      "company": "BITOREH SRL",
+      "permit": "1018 / 03.08.2026",
+      "permitDate": "2026-08-03",
+      "address": "Strada Nojoridului Nr 19D",
+      "description": "construire imobil locuinte colective (15 apartamente) cu spatii comerciale la parter, parcari, loc de joaca si functiuni anexe si organizare santier",
+      "project": {
+        "type": "Multi-unit residential",
+        "reason": "The permit text states collective housing, apartments, a block, a housing complex, or multiple homes."
+      },
+      "sourceUrl": "https://oradea.ro/urbanism/acte-de-urbanism-emise/autorizatii/",
+      "retrievedAt": "2026-08-28T16:40:48.301Z",
+      "companyData": null,
+      "screening": {
+        "status": "needs-review",
+        "reason": "No reviewed CUI evidence matches this company name.",
+        "checkedAt": "2026-08-28T16:40:48.301Z"
+      }
+    }
+  ]
+}
