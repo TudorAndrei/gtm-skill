@@ -1,74 +1,70 @@
-# GTM Skillathon — participant template
+# Signal Obscura
 
-## Signal Obscura project
+Signal Obscura is a Romanian-first Codex skill for the awkward list that has the companies you care about and almost nothing else.
 
-This repository contains `$property-permit-leads` for Stock.estate. It checks all configured municipal permit pages, selects company-led multi-unit residential or mixed-use projects, researches new company CUIs and websites, verifies basic company status with ANAF, and writes an HTML lead report with reviewable email drafts.
-
-Scope: Given `demo/input/sources.json`, `$property-permit-leads` produces `demo/output/leads.html` with cited evidence while never sending outreach or making a general reputation claim.
-
-The company filter is narrow. It checks exact identity, ANAF fiscal inactivity, and removal. It does not check insolvency, court cases, ownership, sanctions, or general reputation.
-
-Build a reusable agent skill that solves one go-to-market problem with real-world web data, in 2.5 hours, and submit it so the jury can run it from a single laptop.
-
-This file is written for agents first. If you are a participant, paste the prompt in [Start here](#start-here) into your agent and let it guide you.
-
-- Event: [Build with Codex: GTM Skillathon](https://luma.com/82q9aclg), 28 August 2026, Builders House, București
-- Rules, timeline, and judging: [`RULES.md`](RULES.md) — canonical
-- Build contract for your agent: [`AGENTS.md`](AGENTS.md)
-- Submissions and live board: <https://github.com/formidable-oss/gtm-skillathon-submissions>
-
-## How it works
-
-| Time (Bucharest) | What happens |
-| --- | --- |
-| 17:00 | Doors, check-in |
-| 17:30 | Intro, how the Skillathon works, live Codex workflow demo |
-| 18:00 | Build starts. Submissions open. |
-| **20:30** | **Hard cutoff. Submissions close.** Demos start immediately, in random order. |
-| 21:45 | Formidable Builders launch party |
-
-- Teams of 1–2 people. Build with any agent (Codex, Claude Code, Cursor, anything). The jury runs your submission in the **Codex desktop app**, so the judged path must work in Codex.
-- You submit a **public GitHub repository** created from this template plus a **commit SHA**. The organizer clones that exact commit, opens it in Codex, pastes your seed prompt, and presents it for you in 2 minutes.
-- Submissions are GitHub issues in the submissions repository. Anything filed at or after 20:30:00 is rejected automatically.
-- **Your skill stays public.** After the event, submitted skills are forked into the Formidable Builders GitHub organization (<https://github.com/formidable-oss>) and remain publicly available under the MIT licence. Do not submit anything you are not willing to publish.
-
-## Start here
-
-1. On GitHub, select **Use this template → Create a new repository**. Make it **public**.
-2. Get it onto your laptop and open it in your agent. If you know git: `git clone <your-repo-url>`, then open the folder. If you do not: open your agent in any folder, paste your repository URL, and ask it to clone the repository and set up git for you (it needs `git`, a name and email for commits, and `gh auth login` so pushing works without passwords).
-3. Paste this prompt:
+Give `$signal-obscura` a CSV, spreadsheet, JSON file, pasted list, PDF, or public web page containing company/economic-operator names. It resolves Romanian legal names to CUIs, verifies them through ONRC/ANAF, enriches official and web facts, discovers public B2B contacts, and returns the original rows plus an audit trail for every populated value.
 
 ```text
-Read AGENTS.md, RULES.md, and .agents/skills/skillathon-guide/SKILL.md, then follow that skill: explain how the GTM Skillathon works and how I will be judged, then help me choose one track, one user, one narrow GTM job, one representative input, one success condition, and one boundary. Keep it small enough to build, test, and submit in two and a half hours.
+$signal-obscura Enrich the companies in distributors.csv.
 ```
 
-4. Build your skill in `.agents/skills/<skill-name>/SKILL.md`. Test it on the representative input. Record what actually happened.
-5. Fill in `submission.json`, `DEMO.md`, and everything under `demo/`.
-6. Ask your agent to run `$skillathon-submit` (path: `.agents/skills/skillathon-submit/SKILL.md`). It runs the same structure and safety checks the submission system runs, commits, pushes, and files the submission. Submit early; you can resubmit until 20:30 and the latest accepted submission counts.
+```text
+$signal-obscura This obscure regulator page lists liquor distributors. Preserve its rows, add the standard company profile, and write the results locally: https://example.gov/distributors
+```
 
-## What you must deliver
+The common case needs only an input. A custom request can name fields, jurisdiction hints, a row limit, or an output directory.
 
-Everything the jury needs is inside your repository at the submitted commit:
+## Default result
 
-| Artifact | Path | Purpose |
-| --- | --- | --- |
-| Entry skill | `.agents/skills/<skill-name>/SKILL.md` | The one skill the seed prompt invokes. Other skills may support it. |
-| Seed prompt | `demo/seed-prompt.md` | The exact prompt the organizer pastes into Codex. Must invoke `$<skill-name>` and name the input path. |
-| Representative input | `demo/input/<file-or-folder>` | The smallest input that shows the job. Public data only, with source URL and retrieval date. |
-| Fallback output | `demo/output/<file-or-folder>` | A genuine result your skill produced during the event. Shown if the live run stalls. |
-| Evaluations | `demo/evals.md` | Three cases — intended, insufficient evidence, failure/exclusion — with observed results. |
-| Run sheet | `DEMO.md` | What the organizer says and shows during your 2 minutes. |
-| Manifest | `submission.json` | Paths to all of the above, team, track, problem. |
+Without a custom field list, the skill attempts a Standard Romanian Company Profile:
 
-No credentials are available on the jury laptop. If your skill calls an authenticated service, it must degrade gracefully and the fallback output must carry the demo.
+- legal name, CUI, ONRC number, legal form/status, registration date, and registered location;
+- VAT, RO e-Factura, and CAEN facts from official Romanian sources;
+- official website/domain, description, and contact page;
+- public role and named-work emails, business phones, and named professional contacts with titles;
+- latest supported revenue, signed net result, reporting year/currency, and average employee count.
 
-## Organizer-provided skills
+It writes two local artifacts:
 
-Two skills ship with this template and are ignored by judging. Do not list them in `submission.json`.
+- `enriched.csv` — every safe original row in the same order, with enrichment columns appended;
+- `enriched.evidence.json` — resolution decisions, field-level sources, observation dates, conflicts, limitations, and run coverage.
 
-- `$skillathon-guide` — explains the event, the rules, and the judging; helps scope the job; answers questions.
-- `$skillathon-submit` — validates the repository and files the submission.
+“Fully enriched” means every requested field was attempted and its coverage is reported. It does not mean that missing facts are guessed.
+
+## Matching model
+
+The skill keeps five explicit outcomes: `confirmed`, `probable`, `ambiguous`, `unresolved`, and `not-organization`. A name-only match does not become confirmed merely because one search result looks plausible.
+
+Legal-entity resolution is separate from website and brand resolution. The preferred automated path is ONRC open data for name-to-CUI candidates, ANAF v9 for live CUI verification, and the company's legal notice or an equivalent source for its website relationship. Each populated fact carries its own evidence and retrieval time.
+
+Public professional contact discovery is part of the product: named people in business roles, work email addresses, business phones, professional profiles, role inboxes, and business addresses are allowed with literal provenance. Credentials, CNPs, birth dates, home/private contacts, and similarly sensitive data remain out of scope. The skill never sends outreach and stops at local reviewable files.
+
+## Skill files
+
+- Current entry skill: [`.agents/skills/signal-obscura/SKILL.md`](.agents/skills/signal-obscura/SKILL.md)
+- Output contract: [`.agents/skills/signal-obscura/references/data-contract.md`](.agents/skills/signal-obscura/references/data-contract.md)
+- Source extraction: [`.agents/skills/signal-obscura/references/source-handling.md`](.agents/skills/signal-obscura/references/source-handling.md)
+- Identity and evidence: [`.agents/skills/signal-obscura/references/identity-and-evidence.md`](.agents/skills/signal-obscura/references/identity-and-evidence.md)
+- Romanian name-to-CUI, ONRC, and ANAF guide: [`.agents/skills/signal-obscura/references/romania-company-enrichment.md`](.agents/skills/signal-obscura/references/romania-company-enrichment.md)
+- Firecrawl/TinyFish website and contact guide: [`.agents/skills/signal-obscura/references/web-research-and-contacts.md`](.agents/skills/signal-obscura/references/web-research-and-contacts.md)
+
+The dependency-free helpers under `.agents/skills/signal-obscura/scripts/` normalize common sparse datasets and validate/export evidence-backed results. Run either script with `--help` for its current interface. Run `node --test tests/signal-obscura-scripts.test.mjs` for the offline regression suite.
+
+## Examples
+
+`examples/input/` contains two deliberately different shapes:
+
+- a permit-derived CSV with company names and source context;
+- a small public excerpt of ANCOM's HTML list of authorized postal providers.
+
+These are used to verify that the enrichment model is not tied to construction permits.
+
+## Hackathon origin
+
+This repository began as `property-permit-leads`, an entry that shared second place at the Build with Codex GTM Skillathon in București on 28 August 2026. That version scanned Romanian municipal construction permits for Stock.estate, verified companies through ANAF, and produced a financing-lead report.
+
+The submitted skill, source registry, genuine outputs, evaluations, run sheet, and submission manifest remain under `.agents/skills/property-permit-leads/`, `demo/`, `DEMO.md`, and `submission.json`. They are preserved as the working proof and as one source-specific predecessor of the general skill.
 
 ## Licence
 
-MIT. Keep `LICENSE` as is. By submitting, you agree that your repository is forked into the Formidable Builders GitHub organization and stays public there under this licence.
+MIT. See [`LICENSE`](LICENSE).
